@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Politique de confidentialité — Composant Scraper</title>
+</head>
+<body>
+<h1>Politique de confidentialité — Composant Scraper</h1>
+<p><em>Dernière mise à jour : 05/07/2026</em></p>
+
+<h2>1. Objet de l'extension</h2>
+<p>
+Composant Scraper est une extension Chrome à usage interne qui collecte automatiquement
+des informations techniques sur des produits électriques (références, caractéristiques,
+prix publics) affichées sur les sites suivants :
+</p>
+<ul>
+  <li>se.com (Schneider Electric)</li>
+  <li>legrand.fr</li>
+  <li>hager.com</li>
+</ul>
+
+<h2>2. Données collectées</h2>
+<p>
+L'extension collecte uniquement des données publiques de fiches produits (nom, référence,
+prix, caractéristiques techniques) affichées sur les pages visitées par l'utilisateur.
+Elle ne collecte <strong>aucune donnée personnelle</strong> : pas d'identifiants de connexion,
+pas d'historique de navigation, pas de données de paiement, pas de cookies tiers.
+</p>
+
+<h2>3. Utilisation et stockage des données</h2>
+<p>
+Les données collectées sont stockées localement dans le navigateur via l'API
+<code>chrome.storage</code>, et peuvent être transmises à une application locale
+(tableau de bord) exécutée sur le poste de l'utilisateur (<code>localhost:5173</code>).
+Aucune donnée n'est envoyée à un serveur distant tiers.
+</p>
+
+<h2>4. Partage des données</h2>
+<p>
+Aucune donnée collectée par cette extension n'est vendue, louée ou partagée avec des tiers.
+</p>
+
+<h2>5. Permissions utilisées</h2>
+<ul>
+  <li><strong>storage</strong> — pour sauvegarder localement les produits collectés</li>
+  <li><strong>tabs</strong> — pour identifier l'onglet actif lors de la collecte</li>
+  <li><strong>scripting</strong> — pour injecter les scripts de collecte sur les pages ciblées</li>
+  <li><strong>notifications</strong> — pour informer l'utilisateur de la fin d'une collecte</li>
+  <li><strong>host_permissions</strong> (se.com, legrand.fr, hager.com) — pour lire le contenu des fiches produits sur ces sites uniquement</li>
+</ul>
+
+<h2>6. Contact</h2>
+<p>
+Pour toute question concernant cette politique de confidentialité, contactez :
+<a href="mailto:hervejoly62149@gmail.com">hervejoly62149@gmail.com</a>
+</p>
+</body>
+</html>
