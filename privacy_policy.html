@@ -6,7 +6,7 @@
 </head>
 <body>
 <h1>Politique de confidentialité — Composant Scraper</h1>
-<p><em>Dernière mise à jour : 05/07/2026</em></p>
+<p><em>Dernière mise à jour : 09/07/2026</em></p>
 
 <h2>1. Objet de l'extension</h2>
 <p>
@@ -16,8 +16,9 @@ prix publics) affichées sur les sites suivants :
 </p>
 <ul>
   <li>se.com (Schneider Electric)</li>
-  <li>legrand.fr</li>
-  <li>hager.com</li>
+  <li>legrand.fr (Legrand)</li>
+  <li>hager.com (Hager)</li>
+  <li>wago.com (Wago)</li>
 </ul>
 
 <h2>2. Données collectées</h2>
@@ -31,23 +32,31 @@ pas d'historique de navigation, pas de données de paiement, pas de cookies tier
 <h2>3. Utilisation et stockage des données</h2>
 <p>
 Les données collectées sont stockées localement dans le navigateur via l'API
-<code>chrome.storage</code>, et peuvent être transmises à une application locale
-(tableau de bord) exécutée sur le poste de l'utilisateur (<code>localhost:5173</code>).
-Aucune donnée n'est envoyée à un serveur distant tiers.
+<code>chrome.storage</code>, pour la durée de la session de collecte. Aucune donnée n'est
+envoyée automatiquement à un serveur distant.
+</p>
+<p>
+L'utilisateur peut exporter les données collectées dans un fichier. Deux formats sont
+proposés : un export CSV lisible, et un export chiffré <code>.cex</code> destiné à
+l'import dans l'application Composelec. L'export <code>.cex</code> est chiffré côté
+extension avec une clé publique (chiffrement hybride AES-256-GCM + RSA-OAEP) ; seul le
+serveur Composelec, détenteur de la clé privée correspondante, peut le déchiffrer.
+Cet export n'a lieu que sur action explicite de l'utilisateur.
 </p>
 
 <h2>4. Partage des données</h2>
 <p>
 Aucune donnée collectée par cette extension n'est vendue, louée ou partagée avec des tiers.
+Les données ne quittent le poste de l'utilisateur que lorsque celui-ci choisit lui-même
+d'exporter un fichier (CSV ou <code>.cex</code> chiffré) et de l'importer dans Composelec.
 </p>
 
 <h2>5. Permissions utilisées</h2>
 <ul>
   <li><strong>storage</strong> — pour sauvegarder localement les produits collectés</li>
-  <li><strong>tabs</strong> — pour identifier l'onglet actif lors de la collecte</li>
-  <li><strong>scripting</strong> — pour injecter les scripts de collecte sur les pages ciblées</li>
+  <li><strong>tabs</strong> — pour ouvrir le tableau de bord de l'extension dans un nouvel onglet</li>
   <li><strong>notifications</strong> — pour informer l'utilisateur de la fin d'une collecte</li>
-  <li><strong>host_permissions</strong> (se.com, legrand.fr, hager.com) — pour lire le contenu des fiches produits sur ces sites uniquement</li>
+  <li><strong>host_permissions</strong> (se.com, legrand.fr, hager.com, wago.com) — pour lire le contenu des fiches produits sur ces sites uniquement</li>
 </ul>
 
 <h2>6. Contact</h2>
