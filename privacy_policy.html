@@ -2,111 +2,17 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="refresh" content="0;url=https://composelec.fr/confidentialite-extension.html">
+<link rel="canonical" href="https://composelec.fr/confidentialite-extension.html">
 <title>Politique de confidentialité — Composant Scraper</title>
 </head>
-<body>
-<h1>Politique de confidentialité — Composant Scraper</h1>
-<p><em>Dernière mise à jour : 22/07/2026 — version 2.2.0 de l'extension</em></p>
-
-<h2>1. Objet de l'extension</h2>
+<body style="font-family:'Segoe UI',system-ui,sans-serif;background:#1a1a2e;color:#f0f0f0;padding:60px 20px;text-align:center;line-height:1.8">
+<h1 style="font-size:22px">Politique de confidentialité — Composant Scraper</h1>
 <p>
-Composant Scraper est une extension Chrome destinée aux abonnés de l'application
-<a href="https://composelec.fr">COMPOSELEC</a>. Elle collecte les caractéristiques techniques
-des fiches produits électriques affichées sur les sites des fabricants suivants, et les envoie
-dans le catalogue de composants du compte COMPOSELEC de l'utilisateur :
+  Cette politique se trouve désormais à l'adresse<br>
+  <a href="https://composelec.fr/confidentialite-extension.html" style="color:#0f9b8e">composelec.fr/confidentialite-extension.html</a>.
 </p>
-<ul>
-  <li>www.se.com (Schneider Electric)</li>
-  <li>www.legrand.fr (Legrand)</li>
-  <li>hager.com (Hager)</li>
-  <li>www.wago.com (WAGO)</li>
-</ul>
-<p>
-L'extension ne fonctionne pas sans un compte COMPOSELEC dont l'abonnement est actif.
-</p>
-
-<h2>2. Données collectées</h2>
-<h3>2.1 Données de fiches produits</h3>
-<p>
-Sur les seuls sites listés ci-dessus, et uniquement sur les pages que l'utilisateur consulte
-lui-même, l'extension lit des données publiques de fiches produits : fabricant, référence,
-désignation, série, courant nominal, courbe de déclenchement, tension d'emploi, dimensions,
-caractéristiques techniques complémentaires, adresse de l'image du produit et adresse de la page.
-</p>
-<p>
-L'extension ne lit aucune autre page, ne suit pas la navigation de l'utilisateur et ne collecte
-ni prix, ni données de commande, ni contenu de compte client sur ces sites.
-</p>
-
-<h3>2.2 Clé d'appairage</h3>
-<p>
-Pour fonctionner, l'extension doit être reliée à un compte COMPOSELEC. L'utilisateur génère une
-<strong>clé d'appairage</strong> dans l'application et la colle dans les options de l'extension.
-Cette clé est une donnée d'authentification : elle est conservée localement dans le navigateur
-(<code>chrome.storage.local</code>) et transmise à chaque appel au serveur COMPOSELEC pour
-prouver l'identité du titulaire et vérifier que son abonnement est actif.
-</p>
-<p>
-En retour, le serveur communique à l'extension le nom d'utilisateur et le nom de l'organisation
-du compte, affichés dans l'interface de l'extension pour confirmer l'appairage. L'extension ne
-demande ni ne manipule jamais le mot de passe du compte.
-</p>
-
-<h2>3. Utilisation, transmission et conservation</h2>
-<p>
-Les produits capturés sont d'abord stockés dans le navigateur, en mémoire de session
-(<code>chrome.storage.session</code>) : ils sont effacés à la fermeture de Chrome.
-</p>
-<p>
-Lorsque l'utilisateur clique sur <strong>« Envoyer vers COMPOSELEC »</strong>, ces produits sont
-<strong>chiffrés dans le navigateur</strong> (AES-256-GCM, la clé de session étant elle-même
-chiffrée avec une clé publique RSA-OAEP-4096) puis transmis en HTTPS au serveur COMPOSELEC
-(<code>app.composelec.fr</code>), où ils restent chiffrés au repos. Seul le serveur COMPOSELEC,
-détenteur de la clé privée, peut les déchiffrer, et seulement lorsque l'utilisateur ouvre l'envoi
-depuis son compte. Les envois non traités sont supprimés au bout de 7 jours.
-</p>
-<p>
-<strong>C'est la seule sortie de données de l'extension.</strong> Depuis la version 2.2.0, elle ne
-télécharge plus aucun fichier sur le poste (ni CSV, ni fichier chiffré) et n'expose plus aucune
-donnée en clair hors du navigateur.
-</p>
-<p>
-Le responsable du traitement des données transmises est l'éditeur de COMPOSELEC ; leur
-conservation dans le compte de l'utilisateur relève des conditions de ce service.
-</p>
-
-<h2>4. Partage des données</h2>
-<p>
-Aucune donnée collectée par cette extension n'est vendue, louée ni partagée avec des tiers.
-Le seul destinataire est le serveur COMPOSELEC, vers le compte de l'utilisateur lui-même.
-Les données ne sont utilisées pour aucune finalité étrangère à l'objet unique de l'extension,
-et ne servent en particulier à aucune évaluation de solvabilité ni à aucune activité de prêt.
-</p>
-
-<h2>5. Permissions utilisées</h2>
-<ul>
-  <li><strong>storage</strong> — conserver la clé d'appairage et les produits capturés de la session</li>
-  <li><strong>notifications</strong> — signaler la capture d'un produit</li>
-  <li><strong>host_permissions</strong> sur www.se.com, www.legrand.fr, hager.com et www.wago.com — lire le contenu des fiches produits sur ces sites uniquement</li>
-  <li><strong>host_permissions</strong> sur app.composelec.fr — vérifier la validité de la clé d'appairage et envoyer les produits chiffrés vers le compte de l'utilisateur</li>
-</ul>
-<p>
-L'extension n'exécute aucun code distant : tout son code est contenu dans le paquet publié.
-</p>
-
-<h2>6. Suppression et révocation</h2>
-<p>
-L'utilisateur peut à tout moment dissocier l'extension depuis ses options (la clé est alors
-effacée du navigateur), ou révoquer la clé depuis son compte COMPOSELEC
-(Paramètres → Extension Chrome), ce qui désactive immédiatement l'extension sur le poste
-concerné. La désinstallation de l'extension efface l'ensemble des données qu'elle a stockées
-localement.
-</p>
-
-<h2>7. Contact</h2>
-<p>
-Pour toute question concernant cette politique de confidentialité, contactez :
-<a href="mailto:hervejoly62149@gmail.com">hervejoly62149@gmail.com</a>
-</p>
+<p style="color:#a0a0b0">Vous allez être redirigé automatiquement…</p>
 </body>
 </html>
